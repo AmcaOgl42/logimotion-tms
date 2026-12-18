@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from . import __version__
 from .core.models import Abschnitt, Importlauf, Tour
 from .db import get_db
+from .modules.datagate.routes import router as datagate_router
 from .modules.frachtbriefe.routes import router as frachtbriefe_router
 from .modules.touren.routes import router as touren_router
 from .web import benutzer_von, templates
@@ -20,6 +21,7 @@ app = FastAPI(title="Logimotion TMS", version=__version__, docs_url="/api/docs",
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 app.include_router(touren_router)
 app.include_router(frachtbriefe_router)
+app.include_router(datagate_router)
 
 
 @app.middleware("http")

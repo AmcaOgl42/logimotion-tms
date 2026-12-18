@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titel %}Datagate Ist-Daten – Logimotion TMS{% endblock %}
+{% block inhalt %}
+<h1>Ist-Daten für Datagate</h1>
+<div class="raster">
+  <section class="karte">
+    <h2>So geht's</h2>
+    <ol class="schritte">
+      <li>In Datagate die „Liste offener IstDaten“ als Excel herunterladen.</li>
+      <li>Hier hochladen. Das TMS trägt Ist-Abfahrt, Ist-Ankunft und WAB ein.</li>
+      <li>Fertige Datei herunterladen und in Datagate wieder hochladen.</li>
+    </ol>
+    <p class="leise">Nur leere Felder werden gefüllt. Format und Kennung der Datei bleiben unverändert.</p>
+  </section>
+  <section class="karte">
+    <h2>Datagate-Datei hochladen</h2>
+    <form method="post" action="/datagate" enctype="multipart/form-data" class="formular">
+      <input type="file" name="datei" accept=".xls" required>
+      <button>Ausfüllen</button>
+    </form>
+  </section>
+</div>
+
+{% if erg %}
+  {% if erg.fehler %}<p class="fehler">{{ erg.fehler }}</p>
+  {% else %}
+  <div class="abschnitt-kopf">
+    <p class="meldung">{{ erg.anzahl_gefuellt }} Felder in {{ erg.zeilen|length }} Zeilen ausgefüllt.</p>
+    <a class="knopf" download="{{ erg.dateiname }}" href="data:application/vnd.ms-excel;base64,{{ download }}">Fertige Datei herunterladen</a>
+  </div>
+  <table class="liste">
+    <thead><tr><th></th><th>Tour</th><th>TA-ID</th><th>Eingetragen</th><th>Fehlt noch</th><th>Hinweis</th></tr></thead>
+    <tbody>
+    {% for z in erg.zeilen %}
+      <tr><td><span class="ampel a-{{ {'gefuellt':'gruen','vorhanden':'gruen','teilweise':'gelb'}.get(z.status, 'rot') }}"></span></td>
+        <td>{% if z.tour_id %}<a href="/touren/{{ z.tour_id }}">{{ z.tour }}</a>{% else %}{{ z.tour }}{% endif %}</td>
+        <td>{{ z.ta_id }}</td><td>{{ z.gefuellt|join(', ') }}</td><td>{{ z.fehlt|join(', ') }}</td>
+        <td class="pruefung">{{ z.hinweise|join('\n') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -65,3 +65,4 @@ button.grau{background:#8a958d}
 .schritte{margin:0 0 8px;padding-left:20px}
 code{background:#eef2ef;padding:1px 5px;border-radius:4px}
 .liste td a{white-space:nowrap}
+a.knopf{background:var(--gruen);color:#fff;text-decoration:none;padding:8px 14px;border-radius:6px}

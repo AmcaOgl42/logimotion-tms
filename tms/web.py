@@ -16,8 +16,8 @@ MODULE = [
      "text": "Datagate-Fahrplan importieren, Touren ansehen, Ist-Zeiten pflegen."},
     {"name": "Frachtbriefe", "pfad": "/frachtbriefe", "status": "aktiv",
      "text": "Ausgelesene Frachtbriefe und Hof-Zettel prüfen und als Ist-Zeiten übernehmen."},
-    {"name": "Datagate Ist-Daten", "pfad": None, "status": "geplant",
-     "text": "Ist-Daten-Datei für Datagate automatisch ausfüllen (heute noch per Tourenplan-Programm)."},
+    {"name": "Datagate", "pfad": "/datagate", "status": "aktiv",
+     "text": "Datagate-Datei „Liste offener IstDaten“ automatisch mit Ist-Zeiten und WAB ausfüllen."},
     {"name": "Tankkontrolle", "pfad": None, "status": "geplant", "text": "Tankungen erfassen und prüfen."},
     {"name": "Palettenkonto", "pfad": None, "status": "geplant", "text": "Palettensalden pro Kunde und Standort."},
 ]

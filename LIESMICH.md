@@ -43,5 +43,6 @@ und Handeinträge (Ist-Zeiten, WAB, CCC, Fahrer, Anhänger, Bemerkungen) bleiben
 - `tms/modules/<modul>` – je Thema ein Modul (Touren, später Frachtbriefe, Tank, Paletten …)
 - `migrations` – Datenbank-Änderungen, werden beim Start automatisch eingespielt
 - `tests` – automatische Prüfungen (`python -m pytest`)
+- Menü **Datagate**: „Liste offener IstDaten“ (.xls) hochladen, ausgefüllte Datei herunterladen
 - `docs/belege_format.md` – Format der Datei mit ausgelesenen Frachtbriefen
 - Technik: Python, FastAPI, SQLAlchemy, SQLite (umstellbar auf PostgreSQL)
