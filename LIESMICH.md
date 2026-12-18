@@ -11,6 +11,14 @@ Eigenes Transport-Management-System. Läuft auf einem PC im Büro, alle anderen 
 4. Das Fenster zeigt zwei Adressen. Auf diesem PC: `http://localhost:8000`.
    Das Fenster muss offen bleiben, solange gearbeitet wird.
 
+## Auf dem Mac
+
+1. Python von python.org installieren (Version 3.10 oder neuer).
+2. ZIP entpacken und `TMS starten (Mac).command` doppelklicken.
+   Meldet macOS „nicht verifizierter Entwickler“: Rechtsklick auf die Datei → **Öffnen** → **Öffnen**.
+   Klappt das nicht: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
+3. Der Browser öffnet sich nach ein paar Sekunden von selbst. Das Terminal-Fenster offen lassen.
+
 ## Von einem anderen PC
 
 Im Browser die Adresse aus dem Startfenster öffnen, z. B. `http://BUERO-PC:8000`.
