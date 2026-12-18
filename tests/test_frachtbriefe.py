@@ -49,7 +49,7 @@ def test_frachtbrief_und_hofzettel(db, fahrplan):
     assert vs[("hofzettel", "ankunft_ist")].ampel == "gruen"
 
     ok, nicht = alle_gruenen_uebernehmen(db, "Test")
-    assert ok == 2 and nicht == 0
+    assert ok == 3 and nicht == 0  # Abfahrt, Ankunft (Hof-Zettel), WAB
     a = _abschnitt2(db)
     assert a.abfahrt_ist == datetime(2026, 9, 21, 22, 35) and a.abfahrt_ist_quelle == "frachtbrief"
     assert a.ankunft_ist == datetime(2026, 9, 22, 3, 5) and a.ankunft_ist_quelle == "hofzettel"
