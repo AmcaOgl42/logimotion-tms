@@ -20,12 +20,14 @@
 <table class="liste">
   <thead><tr>
     <th>Beginn</th><th>Tour</th><th>ID-Karte</th><th>Fahrzeug</th><th>Fahrer</th><th>Strecke</th>
-    <th class="r">km</th><th class="r">Preis</th><th>Ist-Zeiten</th>
+    <th class="r">km</th><th class="r">Preis</th><th>Ist-Zeiten</th><th>WAB</th>
   </tr></thead>
   <tbody>
   {% for t in touren %}
     {% set aktiv = t.abschnitte|rejectattr('entfallen')|list %}
     {% set fertig = aktiv|selectattr('abfahrt_ist')|selectattr('ankunft_ist')|list|length %}
+    {% set auftr = [] %}{% for a in aktiv %}{% for t in a.auftraege if not t.entfallen %}{% do auftr.append(t) %}{% endfor %}{% endfor %}
+    {% set mit_wab = auftr|selectattr('wab')|list|length %}
     <tr onclick="location.href='/touren/{{ t.id }}'" class="klick">
       <td>{{ t.beginn|dt }}</td>
       <td><a href="/touren/{{ t.id }}">{{ t.nummer }}</a></td>
@@ -36,9 +38,10 @@
       <td class="r">{{ t.gesamt_km|zahl }}</td>
       <td class="r">{{ t.preis|euro }}</td>
       <td><span class="pille {{ 'ok' if fertig == aktiv|length else ('teil' if fertig else 'leer') }}">{{ fertig }}/{{ aktiv|length }}</span></td>
+      <td>{% if auftr %}<span class="pille {{ 'ok' if mit_wab == auftr|length else ('teil' if mit_wab else 'leer') }}">{{ mit_wab }}/{{ auftr|length }}</span>{% endif %}</td>
     </tr>
   {% else %}
-    <tr><td colspan="9" class="leer-hinweis">Keine Touren gefunden. <a href="/import">Fahrplan importieren</a></td></tr>
+    <tr><td colspan="10" class="leer-hinweis">Keine Touren gefunden. <a href="/import">Fahrplan importieren</a></td></tr>
   {% endfor %}
   </tbody>
 </table>

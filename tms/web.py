@@ -8,6 +8,7 @@ from fastapi import Request
 from fastapi.templating import Jinja2Templates
 
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+templates.env.add_extension("jinja2.ext.do")
 
 # Übersicht aller Module. Neue Module werden hier eingetragen und erscheinen im Menü und auf dem Dashboard.
 MODULE = [
