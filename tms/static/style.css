@@ -55,3 +55,13 @@ dl.werte{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:0}dl.w
 .auftraege{margin-top:12px}
 .entfallen{opacity:.55}.abschnitt.entfallen{border-style:dashed}
 .fehler{color:var(--rot)}
+.ampel{display:inline-block;width:12px;height:12px;border-radius:50%}
+.a-gruen{background:#2e7d32}.a-gelb{background:#f2b600}.a-rot{background:var(--rot)}
+.pruefung{white-space:pre-line;font-size:13px;max-width:360px}
+.aktionen{display:flex;gap:6px}.aktionen form{margin:0}
+button.grau{background:#8a958d}
+.klein{font-size:12px}
+.meldung{background:var(--gruen-hell);border:1px solid var(--linie);padding:8px 12px;border-radius:8px}
+.schritte{margin:0 0 8px;padding-left:20px}
+code{background:#eef2ef;padding:1px 5px;border-radius:4px}
+.liste td a{white-space:nowrap}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block titel %}Frachtbriefe – Logimotion TMS{% endblock %}
+{% block inhalt %}
+<h1>Frachtbriefe und Hof-Zettel</h1>
+
+<div class="raster">
+  <section class="karte">
+    <h2>So geht's</h2>
+    <ol class="schritte">
+      <li>Fotos der Frachtbriefe und Hof-Zettel im Claude-Chat schicken.</li>
+      <li>Claude schickt eine Datei <code>belege_….json</code> zurück.</li>
+      <li>Datei hier hochladen, Vorschläge prüfen, übernehmen.</li>
+    </ol>
+    <p class="leise">Hof-Zettel haben Vorrang vor handschriftlichen Zeiten. Was von Hand eingetragen ist, wird nie überschrieben.</p>
+  </section>
+  <section class="karte">
+    <h2>Ausgelesene Belege hochladen</h2>
+    <form method="post" action="/frachtbriefe/import" enctype="multipart/form-data" class="formular">
+      <input type="file" name="datei" accept=".json" required>
+      <button>Hochladen und prüfen</button>
+    </form>
+  </section>
+</div>
+
+{% if meldung %}<p class="meldung">{{ meldung }}</p>{% endif %}
+{% for f in fehler %}<p class="fehler">{{ f }}</p>{% endfor %}
+
+<div class="abschnitt-kopf">
+  <h2>Offene Vorschläge ({{ offen|length }})</h2>
+  {% set gruen = offen|selectattr('ampel', 'equalto', 'gruen')|list|length %}
+  <form method="post" action="/frachtbriefe/gruene"><button {{ 'disabled' if not gruen }}>Alle grünen übernehmen ({{ gruen }})</button></form>
+</div>
+<table class="liste">
+  <thead><tr><th></th><th>Beleg</th><th>Tour</th><th>Abschnitt</th><th>Feld</th><th>Soll</th><th>Vorschlag</th><th>Jetzt</th><th>Prüfung</th><th></th></tr></thead>
+  <tbody>
+  {% for v in offen %}
+    {% set a = v.abschnitt %}
+    {% set ist_wab = v.feld.startswith('wab:') %}
+    <tr>
+      <td><span class="ampel a-{{ v.ampel }}" title="{{ v.ampel }}"></span></td>
+      <td><a href="/frachtbriefe/beleg/{{ v.beleg.id }}">{{ 'Hof-Zettel' if v.beleg.art == 'hofzettel' else 'Frachtbrief' }} {{ v.beleg.belegnummer or '' }}</a>
+        <div class="leise klein">{% if v.beleg.art == 'hofzettel' %}{{ v.beleg.ort or '' }} {{ v.beleg.aktion or '' }}{% else %}{{ v.beleg.auftraege or '' }}{% endif %}</div></td>
+      <td>{% if a %}<a href="/touren/{{ a.tour_id }}#abschnitt-{{ a.nr }}">{{ a.tour.nummer }}</a>{% else %}{{ v.beleg.tour_nummer or '–' }}{% endif %}</td>
+      <td>{% if a %}{{ a.nr }}. {{ a.von.anzeige if a.von }} → {{ a.nach.anzeige if a.nach }}{% endif %}</td>
+      <td>{{ 'WAB' if ist_wab else ('Abfahrt' if v.feld == 'abfahrt_ist' else 'Ankunft') }}</td>
+      <td>{% if a and not ist_wab %}{{ (a.abfahrt_soll if v.feld == 'abfahrt_ist' else a.ankunft_soll)|dt }}{% endif %}</td>
+      <td><b>{{ v.wert }}</b></td>
+      <td>{% if a and not ist_wab %}{{ a[v.feld]|dt }}{% endif %}</td>
+      <td class="pruefung">{{ v.pruefung or 'ok' }}</td>
+      <td class="aktionen">
+        <form method="post" action="/frachtbriefe/vorschlag/{{ v.id }}/uebernehmen"><button class="klein" {{ 'disabled' if not a }}>Übernehmen</button></form>
+        <form method="post" action="/frachtbriefe/vorschlag/{{ v.id }}/verwerfen"><button class="klein grau">Verwerfen</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="10" class="leer-hinweis">Keine offenen Vorschläge.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Zuletzt bearbeitet</h2>
+<table class="liste">
+  <thead><tr><th>Wann</th><th>Wer</th><th>Beleg</th><th>Feld</th><th>Wert</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for v in erledigt %}
+    <tr><td>{{ v.bearbeitet_am|dt }}</td><td>{{ v.bearbeitet_von or '' }}</td>
+      <td>{{ 'Hof-Zettel' if v.beleg.art == 'hofzettel' else 'Frachtbrief' }} {{ v.beleg.belegnummer or '' }}</td>
+      <td>{{ v.feld }}</td><td>{{ v.wert }}</td><td>{{ v.status }}</td></tr>
+  {% else %}<tr><td colspan="6" class="leer-hinweis">Noch nichts.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

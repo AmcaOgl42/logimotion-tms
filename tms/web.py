@@ -13,8 +13,8 @@ templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 MODULE = [
     {"name": "Touren", "pfad": "/touren", "status": "aktiv",
      "text": "Datagate-Fahrplan importieren, Touren ansehen, Ist-Zeiten pflegen."},
-    {"name": "Frachtbriefe", "pfad": None, "status": "in Arbeit",
-     "text": "Fotos von Frachtbriefen und Hof-Zetteln auswerten, Ist-Zeiten vorschlagen."},
+    {"name": "Frachtbriefe", "pfad": "/frachtbriefe", "status": "aktiv",
+     "text": "Ausgelesene Frachtbriefe und Hof-Zettel prüfen und als Ist-Zeiten übernehmen."},
     {"name": "Datagate Ist-Daten", "pfad": None, "status": "geplant",
      "text": "Ist-Daten-Datei für Datagate automatisch ausfüllen (heute noch per Tourenplan-Programm)."},
     {"name": "Tankkontrolle", "pfad": None, "status": "geplant", "text": "Tankungen erfassen und prüfen."},

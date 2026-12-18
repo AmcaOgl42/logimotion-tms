@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<p><a href="/frachtbriefe">← Frachtbriefe</a></p>
+<h1>{{ 'Hof-Zettel' if b.art == 'hofzettel' else 'Frachtbrief' }} {{ b.belegnummer or '' }}</h1>
+<section class="karte">
+  <dl class="werte">
+    <dt>Foto</dt><dd>{{ b.foto or '' }}</dd>
+    <dt>Tour</dt><dd>{{ b.tour_nummer or '' }}</dd>
+    <dt>Aufträge</dt><dd>{{ b.auftraege or '' }}</dd>
+    <dt>WAB</dt><dd>{{ b.wabs or '' }}</dd>
+    {% if b.art == 'hofzettel' %}<dt>Ort</dt><dd>{{ b.ort or '' }} ({{ b.aktion or '' }})</dd>{% endif %}
+    <dt>Fahrer</dt><dd>{{ b.fahrer or '' }}</dd>
+    <dt>Kennzeichen</dt><dd>{{ b.kennzeichen or '' }}</dd>
+    <dt>Abfahrt</dt><dd>{{ b.abfahrt|dt }}</dd>
+    <dt>Ankunft</dt><dd>{{ b.ankunft|dt }}</dd>
+    <dt>Unsicher</dt><dd>{{ b.unsicher or '–' }}</dd>
+    <dt>Hochgeladen</dt><dd>{{ b.erstellt_am|dt }} von {{ b.hochgeladen_von or '' }} ({{ b.importdatei }})</dd>
+  </dl>
+</section>
+<h2>Vorschläge</h2>
+<table class="liste">
+  <thead><tr><th></th><th>Feld</th><th>Wert</th><th>Status</th><th>Prüfung</th></tr></thead>
+  <tbody>{% for v in b.vorschlaege %}<tr><td><span class="ampel a-{{ v.ampel }}"></span></td><td>{{ v.feld }}</td><td>{{ v.wert }}</td><td>{{ v.status }}</td><td class="pruefung">{{ v.pruefung or 'ok' }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}
