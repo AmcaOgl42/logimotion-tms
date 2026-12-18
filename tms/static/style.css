@@ -1,0 +1,57 @@
+:root{--gruen:#2e5e3e;--gruen-hell:#eaf3ec;--linie:#c9d6cc;--gelb:#fff2cc;--gelb-k:#ffd966;--text:#1a1a1a;--leise:#5f6b63;--rot:#b3261e;--orange:#b26a00;--hg:#f6f8f6}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--hg)}
+a{color:var(--gruen)}
+h1{font-size:22px;margin:4px 0 14px}h2{font-size:16px;margin:22px 0 10px}h3{font-size:15px;margin:0}
+.kopf{display:flex;align-items:center;gap:24px;background:var(--gruen);color:#fff;padding:0 20px;height:52px;position:sticky;top:0;z-index:5}
+.marke{color:#fff;text-decoration:none;font-weight:700;font-size:17px}.marke span{color:var(--gelb-k)}
+.kopf nav{display:flex;gap:4px;flex:1}
+.kopf nav a{color:#dfeee3;text-decoration:none;padding:6px 12px;border-radius:6px}
+.kopf nav a:hover{background:#ffffff1a}.kopf nav a.aktiv{background:#ffffff26;color:#fff}
+.wer{font-size:13px;color:#dfeee3}.wer a{color:#dfeee3}
+main{max-width:1400px;margin:0 auto;padding:20px}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.karte h2{margin-top:0}.schmal{max-width:420px;margin:60px auto}
+.leise{color:var(--leise)}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kachel{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:16px;text-decoration:none;color:var(--text);display:flex;flex-direction:column}
+.kachel b{font-size:26px;color:var(--gruen)}.kachel.warn b{color:var(--orange)}.kachel:hover{border-color:var(--gruen)}
+.module{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.modul{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:14px}
+.modul p{margin:6px 0 0;color:var(--leise)}
+.modul-kopf{display:flex;justify-content:space-between;align-items:center}
+.status{font-size:12px;padding:2px 8px;border-radius:99px;background:#eee}
+.s-aktiv{background:var(--gruen-hell);color:var(--gruen)}.s-in-Arbeit{background:var(--gelb);color:#7a5a00}
+table{border-collapse:collapse;width:100%}
+.liste{background:#fff;border:1px solid var(--linie);border-radius:10px;overflow:hidden}
+.liste th{background:var(--gruen);color:#fff;text-align:left;font-weight:600;padding:8px;white-space:nowrap}
+.liste td{padding:7px 8px;border-top:1px solid var(--linie);vertical-align:top}
+.liste tbody tr:nth-child(even){background:var(--gruen-hell)}
+.liste tr.klick{cursor:pointer}.liste tr.klick:hover{background:#dcebdf}
+.r{text-align:right}.strecke{max-width:420px}
+.leer-hinweis{text-align:center;color:var(--leise);padding:20px}
+.pille{padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.pille.ok{background:var(--gruen-hell);color:var(--gruen)}.pille.teil{background:var(--gelb);color:#7a5a00}.pille.leer{background:#f3e3e1;color:var(--rot)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{padding:6px 8px;border:1px solid var(--linie);border-radius:6px;background:#fff}
+input[type=search]{min-width:280px}
+button{background:var(--gruen);color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.4;cursor:default}
+button.klein{padding:4px 10px;font-size:13px}
+.check{display:flex;gap:6px;align-items:center}
+.zeile{display:flex;gap:8px}.zeile input{flex:1}
+.formular{display:flex;flex-direction:column;gap:8px}
+.formular label{display:flex;flex-direction:column;font-size:13px;color:var(--leise);gap:3px}
+.formular button{align-self:flex-start}
+.eingabe input,.eingabe textarea,td.eingabe input{background:var(--gelb);border-color:var(--gelb-k)}
+dl.werte{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:0}dl.werte dt{color:var(--leise)}dl.werte dd{margin:0}
+.abschnitt-kopf{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.zeiten td,.zeiten th{padding:4px 8px;text-align:left;border-bottom:1px solid var(--linie)}
+.zeiten th{color:var(--leise);font-weight:600}
+.spaet{color:var(--rot);font-weight:600}
+.quelle{font-size:11px;background:#e3ecf7;color:#1d4f91;padding:1px 6px;border-radius:99px}
+.auftraege{margin-top:12px}
+.entfallen{opacity:.55}.abschnitt.entfallen{border-style:dashed}
+.fehler{color:var(--rot)}

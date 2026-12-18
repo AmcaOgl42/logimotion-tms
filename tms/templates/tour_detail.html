@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block titel %}Tour {{ tour.nummer }} – Logimotion TMS{% endblock %}
+{% block inhalt %}
+<p><a href="/touren?monat={{ tour.beginn|dt('%Y-%m') }}">← Touren {{ tour.beginn|dt('%m/%Y') }}</a></p>
+<h1>Tour {{ tour.nummer }}</h1>
+
+<div class="raster">
+  <section class="karte">
+    <h2>Daten aus Datagate</h2>
+    <dl class="werte">
+      <dt>Beginn</dt><dd>{{ tour.beginn|dt }}</dd>
+      <dt>ID-Karte</dt><dd>{{ tour.id_karte or '' }}</dd>
+      <dt>Fahrzeug</dt><dd>{{ tour.kennzeichen or '' }} ({{ tour.flottennummer or '' }})</dd>
+      <dt>Status</dt><dd>{{ tour.tourstatus or '' }} / {{ tour.wfms_status or '' }}</dd>
+      <dt>Kilometer</dt><dd>{{ tour.gesamt_km|zahl }}</dd>
+      <dt>Preis</dt><dd>{{ tour.preis|euro }} <span class="leise">({{ 'Fest' if tour.festpreis is not none else 'Tarif' }} {{ (tour.festpreis if tour.festpreis is not none else tour.tarifpreis)|euro }} + Maut {{ tour.mautpreis|euro }})</span></dd>
+      <dt>Bemerkung</dt><dd>{{ tour.operations_bemerkung or '' }}</dd>
+      <dt>Exportstand</dt><dd>{{ tour.exportstand|dt }}</dd>
+    </dl>
+  </section>
+  <section class="karte eingabe">
+    <h2>Handeinträge</h2>
+    <form method="post" action="/touren/{{ tour.id }}/kopf" class="formular">
+      <label>Fahrer <input name="fahrer_name" value="{{ tour.fahrer_name or '' }}"></label>
+      <label>Kennzeichen Anhänger <input name="kennzeichen_anhaenger" value="{{ tour.kennzeichen_anhaenger or '' }}"></label>
+      <label>Notiz <textarea name="notiz" rows="2">{{ tour.notiz or '' }}</textarea></label>
+      <button>Speichern</button>
+    </form>
+  </section>
+</div>
+
+<h2>Abschnitte</h2>
+{% for a in tour.abschnitte %}
+<section class="karte abschnitt {{ 'entfallen' if a.entfallen }}" id="abschnitt-{{ a.nr }}">
+  <div class="abschnitt-kopf">
+    <h3>{{ a.nr }}. {{ a.von.anzeige if a.von }} → {{ a.nach.anzeige if a.nach }}</h3>
+    <span class="leise">{{ a.km|zahl }} km{% if a.entfallen %} · <b>nicht mehr im Export</b>{% endif %}</span>
+  </div>
+  <div class="raster">
+    <table class="zeiten">
+      <tr><th></th><th>Soll</th><th>Ist</th><th>Abw.</th></tr>
+      <tr><td>Ladebeginn</td><td>{{ a.ladebeginn|dt }}</td><td></td><td></td></tr>
+      {% for art, soll, ist, quelle in [('Abfahrt', a.abfahrt_soll, a.abfahrt_ist, a.abfahrt_ist_quelle), ('Ankunft', a.ankunft_soll, a.ankunft_ist, a.ankunft_ist_quelle)] %}
+      {% set d = diff_min(ist, soll) %}
+      <tr><td>{{ art }}</td><td>{{ soll|dt }}</td>
+        <td>{{ ist|dt }}{% if quelle and quelle != 'hand' %} <span class="quelle">{{ quelle }}</span>{% endif %}</td>
+        <td class="{{ 'spaet' if d and d > 30 else '' }}">{% if d is not none %}{{ '+' if d > 0 }}{{ d }} min{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+    <form method="post" action="/abschnitt/{{ a.id }}" class="formular eingabe">
+      <label>Abfahrt Ist <input type="datetime-local" name="abfahrt_ist" value="{{ a.abfahrt_ist|dt_input }}"></label>
+      <label>Ankunft Ist <input type="datetime-local" name="ankunft_ist" value="{{ a.ankunft_ist|dt_input }}"></label>
+      <button>Ist-Zeiten speichern</button>
+    </form>
+  </div>
+  {% if a.auftraege %}
+  <table class="liste auftraege">
+    <thead><tr><th>Auftrag</th><th>TA-ID</th><th>Kunde</th><th>Abzug Soll</th><th>FB</th><th>WAB</th><th>CCC</th><th>Bemerkung</th><th></th></tr></thead>
+    <tbody>
+    {% for t in a.auftraege %}
+      <tr class="{{ 'entfallen' if t.entfallen }}">
+        <td>{{ t.nummer or '' }}</td><td>{{ t.ta_id }}</td><td>{{ t.kunde or '' }}</td>
+        <td>{{ t.soll_abzug|dt }}</td><td>{{ t.frachtbrief or '' }}</td>
+        <td class="eingabe"><input form="ta-{{ t.id }}" name="wab" value="{{ t.wab or '' }}" size="8"></td>
+        <td class="eingabe"><input form="ta-{{ t.id }}" name="ccc" value="{{ t.ccc or '' }}" size="5"></td>
+        <td class="eingabe"><input form="ta-{{ t.id }}" name="bemerkung" value="{{ t.bemerkung or (('KDB-NR: ' ~ t.kdb_nr) if t.kdb_nr else '') }}"></td>
+        <td><form id="ta-{{ t.id }}" method="post" action="/auftrag/{{ t.id }}"><button class="klein">Speichern</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endfor %}
+
+<h2>Verlauf</h2>
+{% include "_verlauf.html" %}
+{% endblock %}

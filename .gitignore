@@ -1,0 +1,6 @@
+.venv/
+daten/
+tms.env
+__pycache__/
+.pytest_cache/
+*.pyc

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Fahrplan importieren</h1>
+<div class="raster">
+  <section class="karte">
+    <h2>Datei hochladen</h2>
+    <form method="post" action="/import" enctype="multipart/form-data" class="formular">
+      <input type="file" name="dateien" accept=".xml" multiple required>
+      <button>Importieren</button>
+    </form>
+  </section>
+  <section class="karte">
+    <h2>Aus dem Export-Ordner</h2>
+    <p class="leise">{{ ordner }}</p>
+    {% if wartend %}<p>{{ wartend|length }} Datei(en) warten: {{ wartend|join(', ') }}</p>{% else %}<p class="leise">Keine neuen Dateien.</p>{% endif %}
+    <form method="post" action="/import/ordner"><button {{ 'disabled' if not wartend }}>Ordner einlesen</button></form>
+  </section>
+</div>
+
+{% if ergebnisse %}
+<section class="karte">
+  <h2>Ergebnis</h2>
+  <ul>
+  {% for e in ergebnisse %}
+    {% if e.fehler is defined %}<li class="fehler">{{ e.dateiname }}: Fehler – {{ e.fehler }}</li>
+    {% else %}<li><b>{{ e.dateiname }}</b> (Stand {{ e.exportstand|dt }}): {{ e.neu }} neu, {{ e.aktualisiert }} aktualisiert, {{ e.uebersprungen }} übersprungen
+      {% if e.hinweise %}<ul>{% for h in e.hinweise %}<li class="leise">{{ h }}</li>{% endfor %}</ul>{% endif %}</li>{% endif %}
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<h2>Letzte Importe</h2>
+<table class="liste">
+  <thead><tr><th>Wann</th><th>Wer</th><th>Datei</th><th>Exportstand</th><th class="r">neu</th><th class="r">aktualisiert</th><th class="r">übersprungen</th></tr></thead>
+  <tbody>
+  {% for l in laeufe %}
+    <tr><td>{{ l.zeitpunkt|dt }}</td><td>{{ l.benutzer or '' }}</td><td>{{ l.dateiname }}</td><td>{{ l.exportstand|dt }}</td>
+      <td class="r">{{ l.neu }}</td><td class="r">{{ l.aktualisiert }}</td><td class="r">{{ l.uebersprungen }}</td></tr>
+  {% else %}<tr><td colspan="7" class="leer-hinweis">Noch nichts importiert.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

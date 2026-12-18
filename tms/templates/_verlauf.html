@@ -1,0 +1,12 @@
+<table class="liste verlauf">
+  <thead><tr><th>Wann</th><th>Wer</th><th>Quelle</th>{% if nummern is defined %}<th>Tour</th>{% endif %}<th>Feld</th><th>Alt</th><th>Neu</th></tr></thead>
+  <tbody>
+  {% for e in (verlauf if verlauf is defined else eintraege) %}
+    <tr><td>{{ e.zeitpunkt|dt }}</td><td>{{ e.benutzer or '' }}</td><td>{{ e.quelle }}</td>
+      {% if nummern is defined %}<td>{% if e.tour_id %}<a href="/touren/{{ e.tour_id }}">{{ nummern.get(e.tour_id, '') }}</a>{% endif %}</td>{% endif %}
+      <td>{{ e.objekt }} · {{ e.feld }}</td><td class="leise">{{ e.alt or '' }}</td><td>{{ e.neu or '' }}</td></tr>
+  {% else %}
+    <tr><td colspan="7" class="leer-hinweis">Noch keine Änderungen.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>

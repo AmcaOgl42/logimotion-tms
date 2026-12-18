@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Übersicht</h1>
+<div class="kacheln">
+  <a class="kachel" href="/touren"><b>{{ touren_monat }}</b><span>Touren diesen Monat</span></a>
+  <a class="kachel {{ 'warn' if offen }}" href="/touren?nur_offen=1"><b>{{ offen }}</b><span>Abschnitte ohne Ist-Zeiten</span></a>
+  <a class="kachel" href="/touren"><b>{{ touren_gesamt }}</b><span>Touren insgesamt</span></a>
+  <a class="kachel" href="/import"><b>{{ letzter_import.zeitpunkt|dt('%d.%m. %H:%M') if letzter_import else '–' }}</b><span>Letzter Import</span></a>
+</div>
+
+<h2>Module</h2>
+<div class="module">
+{% for m in MODULE %}
+  <div class="modul">
+    <div class="modul-kopf"><h3>{% if m.pfad %}<a href="{{ m.pfad }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
+      <span class="status s-{{ m.status|replace(' ', '-') }}">{{ m.status }}</span></div>
+    <p>{{ m.text }}</p>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

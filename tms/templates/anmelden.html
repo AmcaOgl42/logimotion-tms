@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<section class="karte schmal">
+  <h1>Wer arbeitet an diesem PC?</h1>
+  <p class="leise">Der Name steht im Protokoll bei jeder Änderung.</p>
+  <form method="post" action="/anmelden" class="zeile">
+    <input name="name" required autofocus placeholder="Vorname">
+    <button>Weiter</button>
+  </form>
+</section>
+{% endblock %}

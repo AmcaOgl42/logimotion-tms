@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titel %}Touren {{ monat }} – Logimotion TMS{% endblock %}
+{% block inhalt %}
+<h1>Touren</h1>
+<form class="filter" method="get">
+  <select name="monat" onchange="this.form.submit()">
+    {% for m in monate %}<option value="{{ m }}" {{ 'selected' if m == monat }}>{{ m[5:] }}/{{ m[:4] }}</option>{% endfor %}
+  </select>
+  <select name="id_karte" onchange="this.form.submit()">
+    <option value="">alle ID-Karten</option>
+    {% for k in karten %}<option {{ 'selected' if k == id_karte }}>{{ k }}</option>{% endfor %}
+  </select>
+  <input type="search" name="q" value="{{ q }}" placeholder="Tour, Auftrag, WAB, Kennzeichen, Fahrer …">
+  <label class="check"><input type="checkbox" name="nur_offen" value="1" {{ 'checked' if nur_offen }} onchange="this.form.submit()"> nur ohne Ist-Zeiten</label>
+  <button>Suchen</button>
+</form>
+
+<p class="leise">{{ touren|length }} Touren · {{ km|zahl }} km · {{ summe|euro }}</p>
+
+<table class="liste">
+  <thead><tr>
+    <th>Beginn</th><th>Tour</th><th>ID-Karte</th><th>Fahrzeug</th><th>Fahrer</th><th>Strecke</th>
+    <th class="r">km</th><th class="r">Preis</th><th>Ist-Zeiten</th>
+  </tr></thead>
+  <tbody>
+  {% for t in touren %}
+    {% set aktiv = t.abschnitte|rejectattr('entfallen')|list %}
+    {% set fertig = aktiv|selectattr('abfahrt_ist')|selectattr('ankunft_ist')|list|length %}
+    <tr onclick="location.href='/touren/{{ t.id }}'" class="klick">
+      <td>{{ t.beginn|dt }}</td>
+      <td><a href="/touren/{{ t.id }}">{{ t.nummer }}</a></td>
+      <td>{{ t.id_karte or '' }}</td>
+      <td>{{ t.kennzeichen or '' }}{% if t.kennzeichen_anhaenger %} / {{ t.kennzeichen_anhaenger }}{% endif %}</td>
+      <td>{{ t.fahrer_name or '' }}</td>
+      <td class="strecke">{% for a in aktiv %}{% if loop.first %}{{ a.von.anzeige if a.von }}{% endif %} → {{ a.nach.anzeige if a.nach }}{% endfor %}</td>
+      <td class="r">{{ t.gesamt_km|zahl }}</td>
+      <td class="r">{{ t.preis|euro }}</td>
+      <td><span class="pille {{ 'ok' if fertig == aktiv|length else ('teil' if fertig else 'leer') }}">{{ fertig }}/{{ aktiv|length }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="9" class="leer-hinweis">Keine Touren gefunden. <a href="/import">Fahrplan importieren</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
