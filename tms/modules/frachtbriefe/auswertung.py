@@ -208,8 +208,13 @@ def importiere_belege(db: Session, roh: bytes, dateiname: str, benutzer: str | N
         if beleg.art == "frachtbrief" and wabs and len(wabs) == len(tas) and offen:
             for ta, wab in zip(sorted(tas, key=lambda t: t.nummer or ""), sorted(wabs)):
                 if not ta.wab:
-                    db.add(Vorschlag(beleg=beleg, abschnitt=ta.abschnitt, feld=f"wab:{ta.id}", wert=wab, ampel="gelb",
-                                     pruefung=f"WAB für Auftrag {ta.nummer}. Reihenfolge bitte prüfen."))
+                    eindeutig = len(tas) == 1
+                    db.add(Vorschlag(
+                        beleg=beleg, abschnitt=ta.abschnitt, feld=f"wab:{ta.id}", wert=wab,
+                        ampel="gruen" if eindeutig and not beleg.unsicher else "gelb",
+                        pruefung=None if eindeutig else
+                        f"WAB für Auftrag {ta.nummer}. Der Frachtbrief nennt {len(wabs)} WABs für {len(tas)} Aufträge, "
+                        "die Zuordnung WAB ↔ Auftrag ist geraten. Bitte prüfen."))
                     erg.vorschlaege += 1
     db.commit()
     return erg
