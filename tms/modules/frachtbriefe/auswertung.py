@@ -191,7 +191,9 @@ def importiere_belege(db: Session, roh: bytes, dateiname: str, benutzer: str | N
         erg.belege += 1
         tas = _passende_auftraege(db, beleg)
         ziele = _ziel_abschnitte(beleg, tas)
-        if not ziele:
+        if not ziele and tas and not (beleg.abfahrt or beleg.ankunft):
+            pass  # Beleg ohne sichere Zeiten: nur WAB übernehmen
+        elif not ziele:
             erg.ohne_zuordnung += 1
             db.add(Vorschlag(beleg=beleg, feld="abfahrt_ist" if beleg.abfahrt else "ankunft_ist",
                              wert=_fmt(beleg.ankunft or beleg.abfahrt) if (beleg.ankunft or beleg.abfahrt) else "",
