@@ -4,6 +4,8 @@ from sqlalchemy import engine_from_config, pool
 from tms.config import DATENBANK_URL
 from tms.db import Base
 import tms.core.models  # noqa: F401  (Tabellen registrieren)
+import tms.core.stammdaten  # noqa: F401
+import tms.modules.buchhaltung.models  # noqa: F401
 import tms.modules.frachtbriefe.models  # noqa: F401
 
 config = context.config
